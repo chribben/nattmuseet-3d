@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#22101a">
+<title>Ludvigs nattmuseum 3D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='4' fill='%23e4c06e'/%3E%3Crect x='14' y='14' width='36' height='36' fill='%2322101a'/%3E%3Ccircle cx='40' cy='25' r='5' fill='%23fbe7ad'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Figtree:ital,wght@0,400;0,600;0,800;1,400;1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="scene" aria-label="Museet i 3D"></canvas>
+<canvas id="fx"></canvas>
+<div id="hs-layer"></div>
+<div id="tip" hidden></div>
+
+<header id="hud">
+  <div id="where">
+    <small>Ludvigs nattmuseum</small>
+    <b id="room-name">Entréhallen</b>
+    <span id="room-sub"></span>
+  </div>
+  <div class="plaque">
+    <div class="medal" id="medal">L</div>
+    <div class="pinfo"><b id="lvname">Lärling</b><div class="bar"><i id="xpbar"></i></div><small id="xptxt">0 XP</small></div>
+    <div class="hbtns">
+      <button class="hb" id="btn-light" aria-label="Ficklampa" title="Ficklampa (L)"></button>
+      <button class="hb" id="btn-snd" aria-label="Ljud av/på" title="Ljud"></button>
+      <button class="hb" id="btn-help" aria-label="Hjälp" title="Hjälp">?</button>
+    </div>
+  </div>
+</header>
+
+<div id="mission-card" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="banner" aria-hidden="true"></div>
+
+<nav id="actions">
+  <button class="act" id="btn-tour">Guidad tur</button>
+  <button class="act" id="btn-hunt">Nattuppdraget</button>
+  <button class="act" id="btn-study">Quiz<span class="lg"> &amp; begrepp</span></button>
+  <button class="act" id="btn-map">Karta</button>
+</nav>
+
+<div id="mapbox"><canvas id="minimap" aria-label="Karta – klicka för att gå till en sal"></canvas></div>
+<div id="hint"></div>
+<div id="joy" aria-hidden="true"><div id="knob"></div></div>
+
+<aside id="panel" aria-hidden="true" aria-label="Information" inert>
+  <div class="ptop">
+    <div class="pnav"><button class="ibtn" id="p-prev" aria-label="Föregående verk">←</button><button class="ibtn" id="p-next" aria-label="Nästa verk">→</button></div>
+    <button class="ibtn" id="p-listen" hidden>Lyssna</button>
+    <button class="ibtn" id="p-close">Tillbaka ✕</button>
+  </div>
+  <div id="p-body"></div>
+</aside>
+
+<div id="intro" class="overlay">
+  <div class="card intro">
+    <p class="kicker">Museet har stängt för kvällen</p>
+    <h1>Ludvigs nattmuseum</h1>
+    <p class="sub">Konsthistoria från renässans till impressionism – i 3D</p>
+    <p class="lede">Nu har du hela museet för dig själv. Vandra genom sju salar och sexhundra år, gå fram till mästerverken och hitta hemligheterna som gömmer sig i dem. I Studiesalen mitt i museet kan du sedan testa dig själv.</p>
+    <ul class="howto" id="howto"></ul>
+    <p class="loading" id="loading">Tänder lamporna…</p>
+    <button class="big g" id="enter" disabled>Gå in i museet</button>
+    <div class="introbtns"><button class="big" id="intro-tour" disabled>Guidad tur</button><button class="big" id="intro-hunt" disabled>Nattuppdraget</button></div>
+  </div>
+</div>
+
+<div id="summary" class="overlay" hidden></div>
+<div id="study" class="overlay" role="dialog" aria-modal="true" aria-label="Studiesalen" hidden>
+  <div class="s-box">
+    <div class="s-top">
+      <div class="s-tabs" role="tablist">
+        <button role="tab" data-tab="quiz">Quiz &amp; prov</button>
+        <button role="tab" data-tab="begrepp">Begreppen</button>
+        <button role="tab" data-tab="ord">Ordlistan</button>
+      </div>
+      <button class="ibtn" id="s-close" aria-label="Tillbaka till museet"><span class="lg">Tillbaka </span>✕</button>
+    </div>
+    <div id="s-body">
+      <section id="s-quiz" hidden></section>
+      <section id="s-begrepp" hidden></section>
+      <section id="s-ord" hidden></section>
+    </div>
+  </div>
+</div>
+<div class="overlay lvup" id="lvup" hidden><div class="card"><div class="medal" id="lvmedal"></div><div class="mut">Ny titel</div><h3 id="lvt"></h3><p id="lvd" class="mut"></p><button class="big g" id="lvok">Fortsätt</button></div></div>
+<div id="fade"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
