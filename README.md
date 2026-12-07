@@ -22,4 +22,6 @@ npm run dev
 
 `npm run build` bygger sajten till `dist/`. Varje push till `main` publiceras automatiskt på GitHub Pages.
 
+Urvalet av verk och begrepp följer kursmaterialet ”Konsthistoria – från renässans till impressionism” (Fredrik Svanteson) och ordlistan ”Ord och begrepp”. Texterna är egna formuleringar.
+
 Byggt med [three.js](https://threejs.org/) och [Vite](https://vite.dev/).
