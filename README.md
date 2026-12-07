@@ -2,7 +2,7 @@
 
 Konsthistoria från renässans till impressionism – i 3D. Museet har stängt för kvällen och du har det för dig själv: gå genom sju salar och sexhundra år, gå fram till mästerverken och hitta hemligheterna i dem. I Studiesalen mitt i museet finns tidslinjen, quiz och begrepp att öva på.
 
-**Spela:** https://chribben.github.io/nattmuseet-3d/
+**Spela:** https://randomaccessedmemories.com/nattmuseet-3d/
 
 ## Styrning
 
